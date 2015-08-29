@@ -4,4 +4,4 @@ SimplePlugin micro-framework simplifies creating content plugins for [Kodi media
 
 ## Contents
 
-Overview
+* Overview
