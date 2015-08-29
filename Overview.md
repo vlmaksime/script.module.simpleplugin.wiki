@@ -1,3 +1,11 @@
-and has similar features like item lists containing dictionaries with item properties, persistent storage or cache decorator for functions.
+SimplePlugin micro-framework simplifies creating content plugins for Kodi mediacenter. It was inspired by xbmcswift2 micro-framework for the same purpose and has similar features like item lists containing dictionaries with item properties, persistent storage or cache decorator for functions.
 
-But unlike xbmcswift2 which uses callback routing mechanism similar to Bottle or Flask web-frameworks, Sim
+But unlike xbmcswift2 which uses decorator-based callback routing mechanism similar to Bottle or Flask web-frameworks, SimplePlugin uses "actions" which are Python callable objects mapped to plugin call parameters. A plugin based on SimplePlugin must have at least a "root" action which displays the plugin root virtual folder. Other actions are called via "action" call parameter, e.g. the URL
+```
+plugin://plugin.foo.bar/?action=foo
+```
+will call a function mapped to "foo" string.
+
+In addition for simplifying creation of content lists in Kodi interface, SimplePlugin also provides persistent storage with dictionary-like interface to store arbitrary parameters.
+
+SimplePlugin also provides function "cached" decorator similar to that of xbmcswift2 which allows to cache function return data for specified time.
