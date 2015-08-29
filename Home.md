@@ -5,3 +5,4 @@ SimplePlugin micro-framework simplifies creating content plugins for [Kodi media
 ## Contents
 
 * [Overview](https://github.com/romanvm/script.module.simpleplugin/wiki/Overview)
+* [Minimal Example](https://github.com/romanvm/script.module.simpleplugin/wiki/Minimal-Example)
