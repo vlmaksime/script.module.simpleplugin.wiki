@@ -34,3 +34,5 @@ plugin.actions['play'] = play  # Play action
 if __name__ == '__main__':
     plugin.run()  # Start plugin
 ```
+
+An extended example of the usage of SimplePlugin micro-framework in a video plugin for Kodi can be found [here](https://github.com/romanvm/plugin.video.simpleplugin.example).
