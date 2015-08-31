@@ -8,6 +8,6 @@ plugin://plugin.foo.bar/?action=foo
 `
 will call a function mapped to "foo" string.
 
-In addition for simplifying creation of content lists in Kodi interface, SimplePlugin also provides persistent storage with dictionary-like interface to store arbitrary parameters.
+In addition to simplifying creation of content lists in Kodi interface, SimplePlugin also provides persistent storage with dictionary-like interface to store arbitrary parameters.
 
-SimplePlugin also provides function "cached" decorator similar to that of xbmcswift2 which allows to cache function return data for specified time.
+SimplePlugin also provides function "cached" decorator similar to that of xbmcswift2 which allows to cache function return data for a specified amount of time.
