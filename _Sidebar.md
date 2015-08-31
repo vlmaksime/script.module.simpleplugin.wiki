@@ -1,1 +1,0 @@
-[Developer documentation](http://romanvm.github.io/script.module.simpleplugin/docs/)
