@@ -1,3 +1,3 @@
-[Developer documentation](http://romanvm.github.io/script.module.simpleplugin/docs/)
+[An example video plugin](https://github.com/romanvm/plugin.video.simpleplugin.example)
 
-License: [GPL v.3](https://www.gnu.org/copyleft/gpl.html)
+[Developer documentation](http://romanvm.github.io/script.module.simpleplugin/docs/)
