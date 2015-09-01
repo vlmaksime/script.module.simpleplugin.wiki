@@ -1,0 +1,1 @@
+A virtual folder action creates in the Kodi UI a list of items representing various child actions: virtual sub-folders, playable items or misc. tasks.
