@@ -30,7 +30,7 @@ listing = [{    'label': 'Label',
                                 'audio': {'codec': 'ac3', 'language': 'en'}},
                 'info': {'video': {'genre': 'Comedy', 'year': 2005}},
                 'context_menu': ([('Menu Item', 'Action')], True),
-                'url': 'plugin:/plugin.video.test/?action=play&video=foo.mp4',
+                'url': 'plugin:/plugin.video.foo/?action=play&video=bar.mp4',
                 'is_playable': True,
                 'is_folder': False,
                 'subtitles': ['/path/to/subtitles.en.srt', '/path/to/subtitles.uk.srt']
