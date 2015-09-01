@@ -32,7 +32,6 @@ listing = [{    'label': 'Label',
                 'context_menu': ([('Menu Item', 'Action')], True),
                 'url': 'plugin:/plugin.video.foo/?action=play&video=bar.mp4',
                 'is_playable': True,
-                'is_folder': False,
                 'subtitles': ['/path/to/subtitles.en.srt', '/path/to/subtitles.uk.srt']
                 }]
 ```
