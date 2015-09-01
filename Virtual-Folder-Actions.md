@@ -15,7 +15,7 @@ A virtual folder action creates in the Kodi UI a listing of items representing v
 * **is_folder** - if `True` then the item will open a lower-level sub-listing. if `False`,
     the item either is a playable media or a general-purpose script
     which neither creates a virtual folder nor points to a playable media (default: `True`).
-    if **is_playable** is set to `True`, then **is_folder** value automatically assumed to be `False`.
+    if **is_playable** is set to `True`, then **is_folder** value implicitly assumed to be `False`.
 * **subtitles** - the list of paths to subtitle files (optional).
 
 An example of 1-item listing:
