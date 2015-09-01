@@ -17,6 +17,7 @@ A virtual folder action creates in the Kodi UI a listing of items representing v
     which neither creates a virtual folder nor points to a playable media (default: `True`).
     if **is_playable** is set to `True`, then **is_folder** value implicitly assumed to be `False`.
 * **subtitles** - the list of paths to subtitle files (optional).
+* **mime** - item's mime type (optional).
 
 An example of 1-item listing:
 ```python
@@ -32,7 +33,8 @@ listing = [{    'label': 'Label',
                 'context_menu': ([('Menu Item', 'Action')], True),
                 'url': 'plugin:/plugin.video.foo/?action=play&video=bar.mp4',
                 'is_playable': True,
-                'subtitles': ['/path/to/subtitles.en.srt', '/path/to/subtitles.uk.srt']
+                'subtitles': ['/path/to/subtitles.en.srt', '/path/to/subtitles.uk.srt'],
+                'mime': 'video/mp4'
                 }]
 ```
 A virtual folder action must return either the `list` described above, or a context `dict` created with [Plugin.create_listing](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#create_listing) static method. This method is used to pass additional properties to Kodi.
