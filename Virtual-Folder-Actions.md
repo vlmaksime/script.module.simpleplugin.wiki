@@ -9,9 +9,9 @@ A virtual folder action creates in the Kodi UI a listing of items representing v
 * **stream_info** - a dictionary of `{stream_type: {param: value}}` items (see [ListItem.addStreamInfo](http://romanvm.github.io/xbmcstubs/docs/xbmcgui.ListItem-class.html#addStreamInfo)) - optional.
 * **info** -  a dictionary of `{media: {param: value}}` items (see [ListItem.setInfo](http://romanvm.github.io/xbmcstubs/docs/xbmcgui.ListItem-class.html#setInfo)) - optional
 * **context_menu** - a `list` or a `tuple`. A `list` must contain 2-item tuples `('Menu label', 'Built-in function')` where `'Built-in function'` is a [Kodi built-in function](http://kodi.wiki/view/List_of_built-in_functions). If a `list` is provided then the items from the tuples are added to the item's context menu. Alternatively, context_menu can be a 2-item `tuple`. The 1-st item is a `list` as described above, and the 2-nd is a boolean value for replacing items. If `True`, context menu will contain only the provided items, if `False` - the items are added to the existing context menu. **context_menu** property is optional.
-* **url** - a callback URL for this list item. This is a mandatory item.
+* **url** - a callback URL for this list item. This is a mandatory item. A **url** can be provided directly as a `str` or created using [[get_url()|get_url method]] method of a Plugin class instance.
 * **is_playable** - if `True`, then this item is playable and must return a playable path or
-    be resolved via [plugin.resolve_url()](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#resolve_url) (default: `False`).
+    be resolved via [Plugin.resolve_url()](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#resolve_url) static method (default: `False`).
 * **is_folder** - if `True` then the item will open a lower-level sub-listing. if `False`,
     the item either is a playable media or a general-purpose script
     which neither creates a virtual folder nor points to a playable media (default: `True`).
@@ -36,7 +36,7 @@ listing = [{    'label': 'Label',
                 'subtitles': ['/path/to/subtitles.en.srt', '/path/to/subtitles.uk.srt']
                 }]
 ```
-A virtual folder action must return either the `list` described above, or a context `dict` created with [plugin.create_listing](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#create_listing) static method. This method is used to pass additional properties to Kodi.
+A virtual folder action must return either the `list` described above, or a context `dict` created with [Plugin.create_listing](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#create_listing) static method. This method is used to pass additional properties to Kodi.
 
 Example:
 ```python
