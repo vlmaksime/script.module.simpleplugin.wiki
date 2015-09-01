@@ -1,1 +1,46 @@
-A virtual folder action creates in the Kodi UI a list of items representing various child actions: virtual sub-folders, playable items or misc. tasks.
+A virtual folder action creates in the Kodi UI a listing of items representing various child actions: virtual sub-folders, playable items or misc. tasks. The listing is a Python `list` object where each item is a Python `dict` which defines item's properties. Each item can have the following properties:
+
+* **label** - item's label (default: '').
+* **label2** - item's label2 (default: '').
+* **thumb** - item's thumbnail (default: '').
+* **icon** - item's icon (default: '').
+* **fanart** - item's fanart (optional).
+* **art** - a dict containing all item's graphic (see [ListItem.setArt](http://romanvm.github.io/xbmcstubs/docs/xbmcgui.ListItem-class.html#setArt) for more info) - optional.
+* **stream_info** - a dictionary of `{stream_type: {param: value}}` items (see [ListItem.addStreamInfo](http://romanvm.github.io/xbmcstubs/docs/xbmcgui.ListItem-class.html#addStreamInfo)) - optional.
+* **info** -  a dictionary of `{media: {param: value}}` items (see [ListItem.setInfo](http://romanvm.github.io/xbmcstubs/docs/xbmcgui.ListItem-class.html#setInfo)) - optional
+* **context_menu** - a `list` or a `tuple`. A `list` must contain 2-item tuples `('Menu label', 'Built-in function')` where `'Built-in function'` is a [Kodi built-in function](http://kodi.wiki/view/List_of_built-in_functions). If a `list` is provided then the items from the tuples are added to the item's context menu. Alternatively, context_menu can be a 2-item `tuple`. The 1-st item is a `list` as described above, and the 2-nd is a boolean value for replacing items. If `True`, context menu will contain only the provided items, if `False` - the items are added to the existing context menu. **context_menu** property is optional.
+* **url** - a callback URL for this list item. This is a mandatory item.
+* **is_playable** - if `True`, then this item is playable and must return a playable path or
+    be resolved via [plugin.resolve_url()](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#resolve_url) (default: `False`).
+* **is_folder** - if `True` then the item will open a lower-level sub-listing. if `False`,
+    the item either is a playable media or a general-purpose script
+    which neither creates a virtual folder nor points to a playable media (default: `True`).
+    if **is_playable** is set to `True`, then **is_folder** value automatically assumed to be `False`.
+* **subtitles** - the list of paths to subtitle files (optional).
+
+An example of 1-item listing:
+```python
+listing = [{    'label': 'Label',
+                'label2': 'Label 2',
+                'thumb': 'thumb.png',
+                'icon': 'icon.png',
+                'fanart': 'fanart.jpg',
+                'art': {'clearart': 'clearart.png'},
+                'stream_info': {'video': {'codec': 'h264', 'duration': 1200},
+                                'audio': {'codec': 'ac3', 'language': 'en'}},
+                'info': {'video': {'genre': 'Comedy', 'year': 2005}},
+                'context_menu': ([('Menu Item', 'Action')], True),
+                'url': 'plugin:/plugin.video.test/?action=play',
+                'is_playable': True,
+                'is_folder': False,
+                'subtitles': ['/path/to/subtitles.en.srt', '/path/to/subtitles.uk.srt']
+                }]
+```
+A virtual folder action must return either the `list` described above, or a context `dict` created with [plugin.create_listing](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#create_listing) static method. This method is used to pass additional properties to Kodi.
+
+Example:
+```python
+def virtual_folder_action(params):
+    listing = get_listing(params)  # Some external function to create listing
+    return Plugin.create_listing(listing, sort_methods=(2, 10, 17), view_mode=500)
+```
