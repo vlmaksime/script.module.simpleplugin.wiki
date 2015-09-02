@@ -1,4 +1,4 @@
-In SimplePlugin **actions** are Python callable objects - functions or methods - that are called when a SimplePlugin-based plugin is invoked in Kodi. "root" action is called when a user opens the plugin from Kodi UI, e.g. from "Video Addons" or "Music Addons" section. Child actions are called via a plugin callback URL containing "action" parameter in its paramstring, e.g. `plugin://plugin.video.foo/?action=bar` URL will call an action mapped to "bar" action string.
+In SimplePlugin **actions** are Python callable objects - functions or methods - that are called when a SimplePlugin-based plugin is invoked in Kodi. "root" action is called when a user opens the plugin from Kodi UI, e.g. from "Video Addons" or "Music Addons" section. Child actions are called via a plugin callback URL containing "action" parameter in its paramstring, e.g. `plugin://plugin.video.foo/?action=bar` URL will call the action mapped to "bar" action string.
 
 Actions are mapped to action strings via `actions` property of a Plugin class instance, e.g.:
 ```python
