@@ -37,11 +37,24 @@ listing = [{    'label': 'Label',
                 'mime': 'video/mp4'
                 }]
 ```
-A virtual folder action must return either the `list` described above, or a context `dict` created with [Plugin.create_listing](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#create_listing) static method. This method is used to pass additional properties to Kodi.
+A virtual folder action must return either the `list` described above, or a context `dict` created with [Plugin.create_listing](http://romanvm.github.io/script.module.simpleplugin/docs/simpleplugin.Plugin-class.html#create_listing) static method. This method is used to pass additional properties to Kodi. `create_listing()` method takes the following parameters:
+* **listing**: list - the list of the plugin virtual folder items.
+* **succeeded**: bool - if `False` Kodi won't open a new listing and stays on the current level.
+* **update_listing**: bool - if `True`, Kodi won't open a sub-listing but refresh the current one.
+* **cache_to_disk**: bool - if `False`, Kodi won't cache this listing to disk.
+* **sort_methods**: - a `tuple` of integer constants representing virtual folder sort methods. See [xbmcplugin](http://romanvm.github.io/xbmcstubs/docs/xbmcplugin-module.html) module documentation for more info.
+* **view_mode**: int - a numeric code for a skin view mode. View mode codes are different in different skins except for `50` (basic listing), so you need to set a custom view mode depending on the current skin.
+* **content**: string - current plugin content, e.g. 'movies' or 'episodes'. See [xbmcplugin.setContent()](http://romanvm.github.io/xbmcstubs/docs/xbmcplugin-module.html#setContent) for more info.
+
+All parameters, except for **listing**, are optional.
 
 Example:
 ```python
 def virtual_folder_action(params):
     listing = get_listing(params)  # Some external function to create listing
-    return Plugin.create_listing(listing, sort_methods=(2, 10, 17), view_mode=500)
+    return Plugin.create_listing(listing,
+                                 sort_methods=(SORT_METHOD_LABEL_IGNORE_THE,
+                                               SORT_METHOD_TITLE_IGNORE_THE,
+                                               SORT_METHOD_VIDEO_YEAR),
+                                 view_mode=500)
 ```
