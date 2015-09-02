@@ -12,4 +12,4 @@ In addition to simplifying creation of content lists in Kodi interface, SimplePl
 
 SimplePlugin also provides function [[cache decorator|Cache Decorator]] similar to that of xbmcswift2 which allows to cache function return data for a specified amount of time.
 
-Please select Wiki pages at the right "**Pages**" panel to get familiar with various SimplePlugin features.
+Please select Wiki pages at the right "**Contents**" panel to get familiar with various SimplePlugin features.
