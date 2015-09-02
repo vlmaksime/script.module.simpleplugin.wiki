@@ -5,5 +5,6 @@
  * [[Virtual Folder Actions]]
  * [[Playback Actions]]
  * [[Misc Actions]]
+* [[get_url Method]]
 * [[Persistent Storage]]
 * [[Cache Decorator]]
