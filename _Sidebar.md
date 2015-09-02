@@ -8,3 +8,4 @@
 * [[get_url Method]]
 * [[Persistent Storage]]
 * [[Cache Decorator]]
+* [[Using SimplePlugin in your plugin]]
