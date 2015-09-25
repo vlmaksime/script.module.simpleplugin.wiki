@@ -18,6 +18,7 @@ A virtual folder action creates in the Kodi UI a listing of items representing v
     if **is_playable** is set to `True`, then **is_folder** value implicitly assumed to be `False`.
 * **subtitles** - the list of paths to subtitle files (optional).
 * **mime** - item's mime type (optional).
+* **list_item** - an [xbmcgui.ListItem](http://romanvm.github.io/xbmcstubs/docs/xbmcgui.ListItem-class.html) instance (optional). It is used when you want to set all list item properties by yourself. If **list_item** property is present, all other properties, except for **url** and **is_folder**, are ignored. 
 
 An example of 1-item listing:
 ```python
